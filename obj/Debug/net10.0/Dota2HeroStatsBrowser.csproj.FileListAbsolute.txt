@@ -207,9 +207,6 @@ C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_fr
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\icudt_EFIGS.tptq2av103.dat
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\icudt_no_CJK.lfu7j35m59.dat
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Microsoft.DotNet.HotReload.WebAssembly.Browser.as1jtfs0a7.wasm
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.p3s8ws6thu.wasm
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.kzltrxwoks.pdb
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\dotnet.3qa57govzt.js
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\blazor.webassembly.w3qd1tpl0e.js.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Microsoft.AspNetCore.Authorization.aqqdpogw6l.wasm.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Microsoft.AspNetCore.Components.8teqa7a4j7.wasm.gz
@@ -418,9 +415,6 @@ C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_fr
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\icudt_EFIGS.tptq2av103.dat.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\icudt_no_CJK.lfu7j35m59.dat.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Microsoft.DotNet.HotReload.WebAssembly.Browser.as1jtfs0a7.wasm.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.p3s8ws6thu.wasm.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.kzltrxwoks.pdb.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\dotnet.3qa57govzt.js.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\Dota2HeroStatsBrowser.staticwebassets.runtime.json
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\Dota2HeroStatsBrowser.staticwebassets.endpoints.json
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\Dota2HeroStatsBrowser.dll
@@ -1111,10 +1105,6 @@ C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\sii4u0s354-{0}-tptq2av103-tptq2av103.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\chd1r9hqmr-{0}-lfu7j35m59-lfu7j35m59.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\kng7fi4hmb-{0}-as1jtfs0a7-as1jtfs0a7.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\1cjt97acs2-{0}-p3s8ws6thu-p3s8ws6thu.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\aln0fa8umr-{0}-kzltrxwoks-kzltrxwoks.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\4n6y35lr00-{0}-3qa57govzt-3qa57govzt.gz
-C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\xzs5whgu9i-{0}-5wypd8apty-5wypd8apty.gz
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\staticwebassets.development.json
@@ -1125,3 +1115,14 @@ C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\Dota2HeroSt
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\refint\Dota2HeroStatsBrowser.dll
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\Dota2HeroStatsBrowser.pdb
 C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\ref\Dota2HeroStatsBrowser.dll
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.i1v1l9h69b.wasm
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.4pq72vmxfn.pdb
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\dotnet.iwox6zxnd0.js
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.i1v1l9h69b.wasm.gz
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\Dota2HeroStatsBrowser.4pq72vmxfn.pdb.gz
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\bin\Debug\net10.0\wwwroot\_framework\dotnet.iwox6zxnd0.js.gz
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\Dota2HeroStatsBrowser.sourcelink.json
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\1cjt97acs2-{0}-i1v1l9h69b-i1v1l9h69b.gz
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\aln0fa8umr-{0}-4pq72vmxfn-4pq72vmxfn.gz
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\4n6y35lr00-{0}-iwox6zxnd0-iwox6zxnd0.gz
+C:\Users\Owner\Documents\CA3\Dota2HeroStatsBrowser\obj\Debug\net10.0\compressed\xzs5whgu9i-{0}-cn2d61sa25-cn2d61sa25.gz

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Dota2HeroStatsBrowser")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8dac788e13df3202ee29f4eb2bd0ebaacdbf1810")]
 [assembly: System.Reflection.AssemblyProductAttribute("Dota2HeroStatsBrowser")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Dota2HeroStatsBrowser")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
