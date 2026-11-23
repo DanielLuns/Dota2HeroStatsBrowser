@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
 using Dota2HeroStatsBrowser.Models;
 
-namespace Dota2.Services;
+namespace Dota2HeroStatsBrowser.Services;
 
-public class HeroService    
+public class HeroService
 {
     private readonly HttpClient _http;
     private List<Hero>? _heroes;

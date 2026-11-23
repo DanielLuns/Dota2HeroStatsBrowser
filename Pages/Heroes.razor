@@ -1,0 +1,190 @@
+@page "/heroes"
+@using Dota2HeroStatsBrowser.Models
+@using Dota2HeroStatsBrowser.Services
+@inject HeroService HeroService
+
+<PageTitle>Heroes</PageTitle>
+
+<h1>Dota 2 Heroes</h1>
+
+@if (loading)
+{
+    <p>Loading heroes...</p>
+}
+else if (errorMessage != "")
+{
+    <div class="alert alert-danger">
+        <p>@errorMessage</p>
+        <button class="btn btn-primary" @onclick="LoadHeroes">Try again</button>
+    </div>
+}
+else
+{
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input class="form-control" placeholder="Search hero name" maxlength="30"
+                   @bind="searchText" @bind:event="oninput" />
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" @bind="attrFilter">
+                <option value="">All attributes</option>
+                <option value="str">Strength</option>
+                <option value="agi">Agility</option>
+                <option value="int">Intelligence</option>
+                <option value="all">Universal</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" @bind="bracket">
+                <option value="0">All ranks</option>
+                @for (int i = 0; i < rankNames.Length; i++)
+                {
+                    <option value="@(i + 1)">@rankNames[i]</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    @{
+        var visible = GetVisibleHeroes();
+    }
+
+    <p>Showing @visible.Count of @allHeroes.Count heroes</p>
+
+    @if (visible.Count == 0)
+    {
+        <p>No heroes match your search.</p>
+    }
+    else
+    {
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th style="cursor:pointer" @onclick='() => SortBy("name")'>Hero@(SortArrow("name"))</th>
+                    <th>Attribute</th>
+                    <th>Roles</th>
+                    <th style="cursor:pointer" @onclick='() => SortBy("picks")'>Picks@(SortArrow("picks"))</th>
+                    <th style="cursor:pointer" @onclick='() => SortBy("winrate")'>Win rate@(SortArrow("winrate"))</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hero in visible)
+                {
+                    <tr>
+                        <td><img src="@(imageBase + hero.Img)" alt="@hero.Name" width="64" /></td>
+                        <td>@hero.Name</td>
+                        <td>@AttrName(hero.PrimaryAttr)</td>
+                        <td>@string.Join(", ", hero.Roles)</td>
+                        <td>@hero.GetPicks(bracket)</td>
+                        <td>@(hero.GetPicks(bracket) == 0 ? "-" : hero.GetWinRate(bracket).ToString("F1") + "%")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private string imageBase = "https://cdn.cloudflare.steamstatic.com";
+    private string[] rankNames = { "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal" };
+
+    private List<Hero> allHeroes = new List<Hero>();
+    private bool loading = true;
+    private string errorMessage = "";
+
+    private string searchText = "";
+    private string attrFilter = "";
+    private int bracket = 0;
+    private string sortColumn = "name";
+    private bool sortDescending = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadHeroes();
+    }
+
+    private async Task LoadHeroes()
+    {
+        loading = true;
+        errorMessage = "";
+
+        try
+        {
+            allHeroes = await HeroService.GetHeroesAsync();
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
+        {
+            errorMessage = "Too many requests to the API. Wait a minute and try again.";
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Could not reach the OpenDota API. Check your connection and try again.";
+        }
+        catch (Exception)
+        {
+            errorMessage = "Something went wrong loading the hero data.";
+        }
+
+        loading = false;
+    }
+
+    private List<Hero> GetVisibleHeroes()
+    {
+        string search = searchText.Trim().ToLower();
+
+        List<Hero> result = allHeroes
+            .Where(h => search == "" || h.Name.ToLower().Contains(search))
+            .Where(h => attrFilter == "" || h.PrimaryAttr == attrFilter)
+            .ToList();
+
+        if (sortColumn == "name")
+        {
+            result = result.OrderBy(h => h.Name).ToList();
+        }
+        else if (sortColumn == "picks")
+        {
+            result = result.OrderBy(h => h.GetPicks(bracket)).ToList();
+        }
+        else
+        {
+            result = result.OrderBy(h => h.GetWinRate(bracket)).ToList();
+        }
+
+        if (sortDescending)
+        {
+            result.Reverse();
+        }
+        return result;
+    }
+
+    private void SortBy(string column)
+    {
+        if (sortColumn == column)
+        {
+            sortDescending = !sortDescending;
+        }
+        else
+        {
+            sortColumn = column;
+            sortDescending = column != "name";
+        }
+    }
+
+    private string SortArrow(string column)
+    {
+        if (sortColumn != column)
+        {
+            return "";
+        }
+        return sortDescending ? " ▼" : " ▲";
+    }
+
+    private string AttrName(string attr)
+    {
+        if (attr == "str") return "Strength";
+        if (attr == "agi") return "Agility";
+        if (attr == "int") return "Intelligence";
+        return "Universal";
+    }
+}
