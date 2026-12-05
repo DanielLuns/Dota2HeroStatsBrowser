@@ -37,6 +37,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/Owner/Documents/CA3/Dota2HeroStatsBrowser/Pages/HeroDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSGVyb0RldGFpbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Owner/Documents/CA3/Dota2HeroStatsBrowser/Pages/Heroes.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSGVyb2VzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Owner/Documents/CA3/Dota2HeroStatsBrowser/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 

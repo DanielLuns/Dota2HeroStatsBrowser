@@ -20,6 +20,7 @@ else if (errorMessage != "")
 }
 else
 {
+    var visible = GetVisibleHeroes();
     <div class="row mb-3">
         <div class="col-md-4">
             <input class="form-control" placeholder="Search hero name" maxlength="30"
@@ -45,10 +46,6 @@ else
         </div>
     </div>
 
-    @{
-        var visible = GetVisibleHeroes();
-    }
-
     <p>Showing @visible.Count of @allHeroes.Count heroes</p>
 
     @if (visible.Count == 0)
@@ -72,9 +69,9 @@ else
                 @foreach (var hero in visible)
                 {
                     <tr>
-                        <td><img src="@(imageBase + hero.Img)" alt="@hero.Name" width="64" /></td>
-                        <td>@hero.Name</td>
-                        <td>@AttrName(hero.PrimaryAttr)</td>
+                        <td><img src="@hero.ImageUrl" alt="@hero.Name" width="64" /></td>
+                        <td><a href="hero/@hero.Id">@hero.Name</a></td>
+                        <td>@hero.AttrName</td>
                         <td>@string.Join(", ", hero.Roles)</td>
                         <td>@hero.GetPicks(bracket)</td>
                         <td>@(hero.GetPicks(bracket) == 0 ? "-" : hero.GetWinRate(bracket).ToString("F1") + "%")</td>
@@ -86,7 +83,6 @@ else
 }
 
 @code {
-    private string imageBase = "https://cdn.cloudflare.steamstatic.com";
     private string[] rankNames = { "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal" };
 
     private List<Hero> allHeroes = new List<Hero>();
@@ -178,13 +174,5 @@ else
             return "";
         }
         return sortDescending ? " ▼" : " ▲";
-    }
-
-    private string AttrName(string attr)
-    {
-        if (attr == "str") return "Strength";
-        if (attr == "agi") return "Agility";
-        if (attr == "int") return "Intelligence";
-        return "Universal";
     }
 }

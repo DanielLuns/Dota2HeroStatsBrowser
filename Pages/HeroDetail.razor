@@ -1,0 +1,148 @@
+@page "/hero/{Id:int}"
+@using Dota2HeroStatsBrowser.Models
+@using Dota2HeroStatsBrowser.Services
+@inject HeroService HeroService
+
+<PageTitle>Hero details</PageTitle>
+
+<p><a href="heroes">&larr; Back to heroes</a></p>
+
+@if (loading)
+{
+    <p>Loading hero...</p>
+}
+else if (errorMessage != "")
+{
+    <div class="alert alert-danger">
+        <p>@errorMessage</p>
+        <button class="btn btn-primary" @onclick="LoadHero">Try again</button>
+    </div>
+}
+else if (hero == null)
+{
+    <p>Hero not found.</p>
+}
+else
+{
+    var compareHero = GetCompareHero();
+
+    <div class="d-flex align-items-center mb-3">
+        <img src="@hero.ImageUrl" alt="@hero.Name" width="128" class="me-3" />
+        <div>
+            <h1>@hero.Name</h1>
+            <p>@hero.AttrName | @hero.AttackType | @string.Join(", ", hero.Roles)</p>
+        </div>
+    </div>
+
+    <table class="table table-sm w-auto mb-4">
+        <tbody>
+            <tr><td>Health</td><td>@hero.BaseHealth</td></tr>
+            <tr><td>Mana</td><td>@hero.BaseMana</td></tr>
+            <tr><td>Armor</td><td>@hero.BaseArmor</td></tr>
+            <tr><td>Attack damage</td><td>@hero.AttackMin - @hero.AttackMax</td></tr>
+            <tr><td>Attack range</td><td>@hero.AttackRange</td></tr>
+            <tr><td>Move speed</td><td>@hero.MoveSpeed</td></tr>
+        </tbody>
+    </table>
+
+    <div class="mb-3 col-md-4">
+        <label for="compare" class="form-label">Compare with</label>
+        <select id="compare" class="form-select" @bind="compareId">
+            <option value="0">No comparison</option>
+            @foreach (var other in allHeroes.Where(h => h.Id != hero.Id).OrderBy(h => h.Name))
+            {
+                <option value="@other.Id">@other.Name</option>
+            }
+        </select>
+    </div>
+
+    <ApexChart TItem="RankPoint" Title="Win rate by rank (%)" @key="compareId">
+        <ApexPointSeries TItem="RankPoint"
+                         Items="GetPoints(hero)"
+                         Name="@hero.Name"
+                         SeriesType="SeriesType.Line"
+                         XValue="@(p => p.Rank)"
+                         YValue="@(p => p.WinRate)" />
+
+        @if (compareHero != null)
+        {
+            <ApexPointSeries TItem="RankPoint"
+                             Items="GetPoints(compareHero)"
+                             Name="@compareHero.Name"
+                             SeriesType="SeriesType.Line"
+                             XValue="@(p => p.Rank)"
+                             YValue="@(p => p.WinRate)" />
+        }
+    </ApexChart>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private string[] rankNames = { "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal" };
+
+    private List<Hero> allHeroes = new List<Hero>();
+    private Hero? hero;
+    private bool loading = true;
+    private string errorMessage = "";
+    private int compareId = 0;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        compareId = 0;
+        await LoadHero();
+    }
+
+    private async Task LoadHero()
+    {
+        loading = true;
+        errorMessage = "";
+
+        try
+        {
+            allHeroes = await HeroService.GetHeroesAsync();
+            hero = allHeroes.FirstOrDefault(h => h.Id == Id);
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
+        {
+            errorMessage = "Too many requests to the API. Wait a minute and try again.";
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Could not reach the OpenDota API. Check your connection and try again.";
+        }
+        catch (Exception)
+        {
+            errorMessage = "Something went wrong loading the hero data.";
+        }
+
+        loading = false;
+    }
+
+    private Hero? GetCompareHero()
+    {
+        if (compareId == 0 || compareId == Id)
+        {
+            return null;
+        }
+        return allHeroes.FirstOrDefault(h => h.Id == compareId);
+    }
+
+    private List<RankPoint> GetPoints(Hero h)
+    {
+        var points = new List<RankPoint>();
+
+        for (int i = 1; i <= 8; i++)
+        {
+            decimal? rate = null;
+            if (h.GetPicks(i) > 0)
+            {
+                rate = Math.Round((decimal)h.GetWinRate(i), 1);
+            }
+            points.Add(new RankPoint { Rank = rankNames[i - 1], WinRate = rate });
+        }
+
+        return points;
+    }
+}

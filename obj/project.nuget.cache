@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "sWujSrk7Bt8=",
+  "dgSpecHash": "qG/i1jJ0QwU=",
   "success": true,
   "projectFilePath": "C:\\Users\\Owner\\Documents\\CA3\\Dota2HeroStatsBrowser\\Dota2HeroStatsBrowser.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Owner\\.nuget\\packages\\blazor-apexcharts\\8.0.0\\blazor-apexcharts.8.0.0.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.15\\microsoft.aspnetcore.app.internal.assets.10.0.15.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.aspnetcore.authorization\\10.0.15\\microsoft.aspnetcore.authorization.10.0.15.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.aspnetcore.components\\10.0.15\\microsoft.aspnetcore.components.10.0.15.nupkg.sha512",
@@ -25,6 +26,7 @@
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.fileproviders.abstractions\\10.0.15\\microsoft.extensions.fileproviders.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.fileproviders.physical\\10.0.15\\microsoft.extensions.fileproviders.physical.10.0.15.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.filesystemglobbing\\10.0.15\\microsoft.extensions.filesystemglobbing.10.0.15.nupkg.sha512",
+    "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.http\\10.0.0\\microsoft.extensions.http.10.0.0.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.logging\\10.0.15\\microsoft.extensions.logging.10.0.15.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\Owner\\.nuget\\packages\\microsoft.extensions.options\\10.0.15\\microsoft.extensions.options.10.0.15.nupkg.sha512",

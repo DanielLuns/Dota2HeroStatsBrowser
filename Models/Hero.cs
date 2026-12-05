@@ -88,15 +88,19 @@ public class Hero
             return 0;
         }
         return (double)GetWins(bracket) / picks * 100;
-    }
-}
-public string AttrName
-{
-    get
+   }
+       public string ImageUrl
     {
-        if (PrimaryAttr == "str") return "Strength";
-        if (PrimaryAttr == "agi") return "Agility";
-        if (PrimaryAttr == "int") return "Intelligence";
-        return "Universal";
+        get { return "https://cdn.cloudflare.steamstatic.com" + Img; }
+    }   
+    public string AttrName
+    {
+        get
+        {
+            if (PrimaryAttr == "str") return "Strength";
+            if (PrimaryAttr == "agi") return "Agility";
+            if (PrimaryAttr == "int") return "Intelligence";
+            return "Universal";
+        }
     }
 }

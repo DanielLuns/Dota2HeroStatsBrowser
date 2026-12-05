@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Dota2HeroStatsBrowser",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-xjoPjat2Gou4ahnctihi90s7QWUHul3vqJctercUZcI=",
+    "hash": "sha256-TSLS9/fB8+w05eUWYTR6CiTDw5lEhENUUKo73/m+I9o=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.6ilbvndvcf.js"
@@ -58,6 +58,12 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       }
     ],
     "assembly": [
+      {
+        "virtualPath": "Blazor-ApexCharts.wasm",
+        "name": "Blazor-ApexCharts.3ed2in46a3.wasm",
+        "hash": "sha256-S36bUZqtaJFYnrQfN4RHJsk+zkPMGsa5KBaDCWEBGJY=",
+        "cache": "force-cache"
+      },
       {
         "virtualPath": "Microsoft.AspNetCore.Authorization.wasm",
         "name": "Microsoft.AspNetCore.Authorization.aqqdpogw6l.wasm",
@@ -164,6 +170,12 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
         "virtualPath": "Microsoft.Extensions.FileSystemGlobbing.wasm",
         "name": "Microsoft.Extensions.FileSystemGlobbing.1mkz2igt85.wasm",
         "hash": "sha256-GV0m+ktX+1d5/BTMyC9Q742lsAVKby7fqHMNxZU+nWc=",
+        "cache": "force-cache"
+      },
+      {
+        "virtualPath": "Microsoft.Extensions.Http.wasm",
+        "name": "Microsoft.Extensions.Http.apre2arxjd.wasm",
+        "hash": "sha256-QuJDErvDB3eoqucTTOd2qfeV220MJhQPa35gPi24h3g=",
         "cache": "force-cache"
       },
       {
@@ -1242,16 +1254,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Dota2HeroStatsBrowser.wasm",
-        "name": "Dota2HeroStatsBrowser.iu2ghqdtee.wasm",
-        "hash": "sha256-attaNBwmakUG1hR1ExiRbIFL92+JQUAJ5VKcoqf1c/I=",
+        "name": "Dota2HeroStatsBrowser.1uz7xxripg.wasm",
+        "hash": "sha256-1zk9vHd8JFrK3Oc1Q0E3soQrHNdkQilaA/YMMtv+qc4=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Dota2HeroStatsBrowser.pdb",
-        "name": "Dota2HeroStatsBrowser.fflseqovmi.pdb",
-        "hash": "sha256-exHxic6tgcZdhF6SAQxNTtqNCV+ObtRnWAF1uG6GJjo=",
+        "name": "Dota2HeroStatsBrowser.dossq1brwj.pdb",
+        "hash": "sha256-0xHkpiSLq730PP86rKriQTghQsiMLMr+ZECJHW4Kwdc=",
         "cache": "force-cache"
       }
     ],
