@@ -4,6 +4,11 @@ namespace Dota2HeroStatsBrowser.Models;
 
 public class Hero
 {
+    private const int HealthPerStr = 24;
+    private const int ManaPerInt = 12;
+    private const double ArmorPerAgi = 1.0 / 6;
+    private const double UniversalDamageMultiplier = 0.7;
+    
     [JsonPropertyName("id")]
     public int Id { get; set; }
 
@@ -29,6 +34,18 @@ public class Hero
     [JsonPropertyName("base_attack_max")] public int AttackMax { get; set; }
     [JsonPropertyName("move_speed")] public int MoveSpeed { get; set; }
     [JsonPropertyName("attack_range")] public int AttackRange { get; set; }
+    [JsonPropertyName("base_str")] public int BaseStr { get; set; }
+    [JsonPropertyName("base_agi")] public int BaseAgi { get; set; }
+    [JsonPropertyName("base_int")] public int BaseInt { get; set; }
+    [JsonPropertyName("str_gain")] public double StrGain { get; set; }
+    [JsonPropertyName("agi_gain")] public double AgiGain { get; set; }
+    [JsonPropertyName("int_gain")] public double IntGain { get; set; }
+    [JsonPropertyName("base_health_regen")] public double BaseHealthRegen { get; set; }
+    [JsonPropertyName("base_mana_regen")] public double BaseManaRegen { get; set; }
+    [JsonPropertyName("base_mr")] public int BaseMr { get; set; }
+    [JsonPropertyName("base_attack_time")] public double BaseAttackTime { get; set; }
+    [JsonPropertyName("projectile_speed")] public int ProjectileSpeed { get; set; }
+
 
     [JsonPropertyName("1_pick")] public int Pick1 { get; set; }
     [JsonPropertyName("1_win")] public int Win1 { get; set; }
@@ -92,7 +109,17 @@ public class Hero
        public string ImageUrl
     {
         get { return "https://cdn.cloudflare.steamstatic.com" + Img; }
-    }   
+    }
+    public double PrimaryAttrValue
+    {
+        get
+        {
+            if (PrimaryAttr == "str") return BaseStr;
+            if (PrimaryAttr == "agi") return BaseAgi;
+            if (PrimaryAttr == "int") return BaseInt;
+            return (BaseStr + BaseAgi + BaseInt) * UniversalDamageMultiplier;
+        }
+    }
     public string AttrName
     {
         get
@@ -102,5 +129,25 @@ public class Hero
             if (PrimaryAttr == "int") return "Intelligence";
             return "Universal";
         }
+    }
+    public double Level1Health
+    {
+        get { return BaseHealth + BaseStr * HealthPerStr; }
+    }
+    public double Level1Mana
+    {
+        get { return BaseMana + BaseInt * ManaPerInt; }
+    }
+    public double Level1Armor
+    {
+        get { return BaseArmor + BaseAgi * ArmorPerAgi; }
+    }
+    public double Level1DamageMin
+    {
+        get { return AttackMin + PrimaryAttrValue; }
+    }
+    public double Level1DamageMax
+    {
+        get { return AttackMax + PrimaryAttrValue; }
     }
 }

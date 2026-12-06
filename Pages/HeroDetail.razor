@@ -36,10 +36,13 @@ else
 
     <table class="table table-sm w-auto mb-4">
         <tbody>
-            <tr><td>Health</td><td>@hero.BaseHealth</td></tr>
-            <tr><td>Mana</td><td>@hero.BaseMana</td></tr>
-            <tr><td>Armor</td><td>@hero.BaseArmor</td></tr>
-            <tr><td>Attack damage</td><td>@hero.AttackMin - @hero.AttackMax</td></tr>
+            <tr><td>Health (level 1)</td><td>@hero.Level1Health</td></tr>
+            <tr><td>Mana (level 1)</td><td>@hero.Level1Mana</td></tr>
+            <tr><td>Armor (level 1)</td><td>@hero.Level1Armor.ToString("F1")</td></tr>
+            <tr><td>Attack damage (level 1)</td><td>@Math.Round(hero.Level1DamageMin) - @Math.Round(hero.Level1DamageMax)</td></tr>
+            <tr><td>Strength</td><td>@hero.BaseStr + @hero.StrGain.ToString("F1") per level</td></tr>
+            <tr><td>Agility</td><td>@hero.BaseAgi + @hero.AgiGain.ToString("F1") per level</td></tr>
+            <tr><td>Intelligence</td><td>@hero.BaseInt + @hero.IntGain.ToString("F1") per level</td></tr>
             <tr><td>Attack range</td><td>@hero.AttackRange</td></tr>
             <tr><td>Move speed</td><td>@hero.MoveSpeed</td></tr>
         </tbody>

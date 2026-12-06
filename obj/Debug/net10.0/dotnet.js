@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Dota2HeroStatsBrowser",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-TSLS9/fB8+w05eUWYTR6CiTDw5lEhENUUKo73/m+I9o=",
+    "hash": "sha256-HyOypoLgMuPR+i1Y4KQ8I/04IBI0RnMnANPIJHbkBW8=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.6ilbvndvcf.js"
@@ -1254,16 +1254,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Dota2HeroStatsBrowser.wasm",
-        "name": "Dota2HeroStatsBrowser.1uz7xxripg.wasm",
-        "hash": "sha256-1zk9vHd8JFrK3Oc1Q0E3soQrHNdkQilaA/YMMtv+qc4=",
+        "name": "Dota2HeroStatsBrowser.6c6gjqaz43.wasm",
+        "hash": "sha256-6oCfEoE/+E+wjeryYd+vWRp7LkHqGLXoKhOOjU8fvgc=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Dota2HeroStatsBrowser.pdb",
-        "name": "Dota2HeroStatsBrowser.dossq1brwj.pdb",
-        "hash": "sha256-0xHkpiSLq730PP86rKriQTghQsiMLMr+ZECJHW4Kwdc=",
+        "name": "Dota2HeroStatsBrowser.v2gvi0i2h8.pdb",
+        "hash": "sha256-2apfG45XxgbV/wn3vL+LLppQtg8/wPAuk0neXC4LeDc=",
         "cache": "force-cache"
       }
     ],
