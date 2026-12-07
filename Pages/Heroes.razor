@@ -20,11 +20,16 @@ else if (errorMessage != "")
 }
 else
 {
+    var searchError = GetSearchError(searchText);
     var visible = GetVisibleHeroes();
     <div class="row mb-3">
         <div class="col-md-4">
-            <input class="form-control" placeholder="Search hero name" maxlength="30"
+            <input class="form-control @(searchError != "" ? "is-invalid" : "")" placeholder="Search hero name" maxlength="30"
                    @bind="searchText" @bind:event="oninput" />
+                        @if (searchError != "")
+            {
+                <div class="text-danger">@searchError</div>
+            }
         </div>
         <div class="col-md-3">
             <select class="form-select" @bind="attrFilter">
@@ -174,5 +179,16 @@ else
             return "";
         }
         return sortDescending ? " ▼" : " ▲";
+    }
+    private string GetSearchError(string search)
+    {
+        foreach (char c in search)
+        {
+            if (!char.IsLetter(c) && c != ' ' && c != '-' && c != '\'')
+            {
+                return "Search can only contain letters, spaces, hyphens and apostrophes.";
+            }
+        }
+        return "";
     }
 }
