@@ -1,0 +1,64 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build app
+        run: dotnet build Dota2HeroStatsBrowser.csproj -c Release
+
+      - name: Build tests
+        run: dotnet build Dota2HeroStatsBrowser.Tests/Dota2HeroStatsBrowser.Tests.csproj -c Release
+
+      - name: Install Playwright browsers
+        run: pwsh Dota2HeroStatsBrowser.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Start app
+        run: |
+          dotnet run --project Dota2HeroStatsBrowser.csproj -c Release --no-build --no-launch-profile --urls http://localhost:5192 &
+          for i in $(seq 1 30); do
+            curl -s http://localhost:5192 > /dev/null && break
+            sleep 2
+          done
+
+      - name: Run tests
+        run: dotnet test Dota2HeroStatsBrowser.Tests/Dota2HeroStatsBrowser.Tests.csproj -c Release --no-build
+
+      - name: Publish
+        run: dotnet publish Dota2HeroStatsBrowser.csproj -c Release -o release
+
+      - name: Set base path for GitHub Pages
+        run: |
+          sed -i 's|<base href="/" />|<base href="/${{ github.event.repository.name }}/" />|' release/wwwroot/index.html
+          cp release/wwwroot/index.html release/wwwroot/404.html
+          touch release/wwwroot/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: release/wwwroot
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
