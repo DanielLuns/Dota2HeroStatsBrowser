@@ -109,3 +109,4 @@ public class HeroTests : PageTest
         await Page.GetByRole(AriaRole.Button, new() { Name = "Winrate" }).ClickAsync();
         await Expect(Page.Locator("tbody tr")).ToContainTextAsync("Axe");
     }
+}
