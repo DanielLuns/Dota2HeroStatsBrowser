@@ -88,21 +88,21 @@ public class HeroTests : PageTest
         await Expect(Page.Locator("tbody tr")).ToHaveCountAsync(1);
         await Expect(Page.Locator("tbody tr")).ToContainTextAsync("Anti-Mage");
     }
-    [TEST]
+    [Test]
     public async Task unknownHeroId_ShowsError()
     {
         
         await Page.GotoAsync("/heroe/9999");
         await Expect(Page.getByText("Hero not found")).ToBeVisibleAsync();
     }
-    [TEST]
+    [Test]
     public async Task ApiFailure_ShowsError()
     {
         await MockHeroApi(500, "Internal Server Error");
         await Page.GotoAsync("/heroes");
         await Expect(Page.getByText("Failed to load hero data")).ToBeVisibleAsync();
     }
-    [TEST]
+    [Test]
     public async Task clickingWinrate_showsBestHeroes()
     {
         await Page.GotoAsync("/heroes");
