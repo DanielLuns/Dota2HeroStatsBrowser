@@ -93,14 +93,14 @@ public class HeroTests : PageTest
     {
         
         await Page.GotoAsync("/heroe/9999");
-        await Expect(Page.getByText("Hero not found")).ToBeVisibleAsync();
+        await Expect(Page.GetByText("Hero not found")).ToBeVisibleAsync();
     }
     [Test]
     public async Task ApiFailure_ShowsError()
     {
         await MockHeroApi(500, "Internal Server Error");
         await Page.GotoAsync("/heroes");
-        await Expect(Page.getByText("Failed to load hero data")).ToBeVisibleAsync();
+        await Expect(Page.GetByText("Failed to load hero data")).ToBeVisibleAsync();
     }
     [Test]
     public async Task clickingWinrate_showsBestHeroes()
