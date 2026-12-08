@@ -92,7 +92,7 @@ public class HeroTests : PageTest
     public async Task unknownHeroId_ShowsError()
     {
         
-        await Page.GotoAsync("/heroe/9999");
+        await Page.GotoAsync("/hero/9999");
         await Expect(Page.GetByText("Hero not found")).ToBeVisibleAsync();
     }
     [Test]
@@ -100,13 +100,14 @@ public class HeroTests : PageTest
     {
         await MockHeroApi(500, "Internal Server Error");
         await Page.GotoAsync("/heroes");
-        await Expect(Page.GetByText("Failed to load hero data")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".alert-danger")).ToContainTextAsync("Could not reach the OpenDota API");
     }
+
     [Test]
-    public async Task clickingWinrate_showsBestHeroes()
+    public async Task ClickingWinRate_ShowsBestHeroFirst()
     {
         await Page.GotoAsync("/heroes");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Winrate" }).ClickAsync();
-        await Expect(Page.Locator("tbody tr")).ToContainTextAsync("Axe");
+        await Page.Locator("th", new() { HasText = "Win rate" }).ClickAsync();
+        await Expect(Page.Locator("tbody tr").First).ToContainTextAsync("Axe");
     }
 }
