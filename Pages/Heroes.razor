@@ -43,9 +43,9 @@ else
         <div class="col-md-3">
             <select class="form-select" @bind="bracket">
                 <option value="0">All ranks</option>
-                @for (int i = 0; i < rankNames.Length; i++)
+                @for (int i = 0; i < Hero.RankNames.Length; i++)
                 {
-                    <option value="@(i + 1)">@rankNames[i]</option>
+                    <option value="@(i + 1)">@Hero.RankNames[i]</option>
                 }
             </select>
         </div>
@@ -88,8 +88,6 @@ else
 }
 
 @code {
-    private string[] rankNames = { "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal" };
-
     private List<Hero> allHeroes = new List<Hero>();
     private bool loading = true;
     private string errorMessage = "";

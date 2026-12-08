@@ -83,8 +83,6 @@ else
     [Parameter]
     public int Id { get; set; }
 
-    private string[] rankNames = { "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal" };
-
     private List<Hero> allHeroes = new List<Hero>();
     private Hero? hero;
     private bool loading = true;
@@ -143,7 +141,7 @@ else
             {
                 rate = Math.Round((decimal)h.GetWinRate(i), 1);
             }
-            points.Add(new RankPoint { Rank = rankNames[i - 1], WinRate = rate });
+            points.Add(new RankPoint { Rank = Hero.RankNames[i - 1], WinRate = rate });
         }
 
         return points;

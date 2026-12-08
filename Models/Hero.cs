@@ -4,6 +4,8 @@ namespace Dota2HeroStatsBrowser.Models;
 
 public class Hero
 {
+    public static readonly string[] RankNames = { "Herald", "Guardian", "Crusader", "Archon", "Legend", "Ancient", "Divine", "Immortal" };
+    
     private const int HealthPerStr = 24;
     private const int ManaPerInt = 12;
     private const double ArmorPerAgi = 1.0 / 6;
