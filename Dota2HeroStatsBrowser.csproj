@@ -6,6 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
   </PropertyGroup>
+  
+  <ItemGroup>
+    <Compile Remove="Dota2HeroStatsBrowser.Tests/**" />
+    <Content Remove="Dota2HeroStatsBrowser.Tests/**" />
+    <None Remove="Dota2HeroStatsBrowser.Tests/**" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Blazor-ApexCharts" Version="8.0.0" />
